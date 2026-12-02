@@ -11,7 +11,7 @@ COPY ./apps/websocket ./apps/websocket
 
 RUN bun install
 
-RUN bun run generate:db
+RUN DATABASE_URL="postgresql://postgres:postgres@localhost:5432/postgres" bun run generate:db
 
 EXPOSE 8081
 
